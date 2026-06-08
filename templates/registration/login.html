@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Toko</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #6d2e46 0%, #a26769 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .login-card {
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+            padding: 44px 40px;
+            width: 100%;
+            max-width: 400px;
+        }
+        .login-logo { text-align: center; margin-bottom: 24px; }
+        .login-logo .icon { font-size: 3rem; }
+        .login-logo h1 { color: #6d2e46; font-size: 1.7rem; margin-top: 6px; }
+        .login-logo p { color: #888; font-size: 0.9rem; margin-top: 4px; }
+        .form-group { margin-bottom: 18px; }
+        .form-group label { display: block; font-weight: 600; margin-bottom: 6px; color: #555; font-size: 0.9rem; }
+        .form-control {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            font-size: 0.95rem;
+        }
+        .form-control:focus { outline: none; border-color: #6d2e46; box-shadow: 0 0 0 3px rgba(109,46,70,0.1); }
+        .btn-login {
+            width: 100%;
+            padding: 12px;
+            background: #6d2e46;
+            color: white;
+            font-size: 1rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            margin-top: 6px;
+            letter-spacing: 0.5px;
+        }
+        .btn-login:hover { background: #5a2438; }
+        .error { background: #f8d7da; color: #721c24; padding: 10px 14px; border-radius: 6px; margin-bottom: 16px; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+<div class="login-card">
+    <div class="login-logo">
+        <div class="icon">🛍️</div>
+        <h1>Toko</h1>
+        <p>Sistem Manajemen Produk</p>
+    </div>
+    {% if form.errors %}
+    <div class="error">Username atau password salah. Coba lagi.</div>
+    {% endif %}
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="id_username">Username</label>
+            <input type="text" name="username" id="id_username" class="form-control" placeholder="Masukkan username" autofocus required>
+        </div>
+        <div class="form-group">
+            <label for="id_password">Password</label>
+            <input type="password" name="password" id="id_password" class="form-control" placeholder="Masukkan password" required>
+        </div>
+        <button type="submit" class="btn-login">Masuk</button>
+    </form>
+</div>
+</body>
+</html>
